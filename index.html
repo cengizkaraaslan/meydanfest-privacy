@@ -42,7 +42,7 @@
     <div class="logo">🎉</div>
     <h1>MeydanFest</h1>
     <div class="sub">Etkinlikleri keşfet, tanış, buluş · Discover events, meet, connect</div>
-    <div class="updated">Son güncelleme / Last updated: 26.06.2026</div>
+    <div class="updated">Son güncelleme / Last updated: 14.12.2026</div>
   </header>
 
   <div class="lang-switch">
@@ -80,6 +80,12 @@
       (kişiyi tanımlamayan) cinsiyet/yaş bandı gibi istatistikler — uygulamayı iyileştirmek için.</li>
       <li><strong>Bildirim jetonu:</strong> mesaj, eşleşme ve etkinlik bildirimleri gönderebilmek için
       (Firebase Cloud Messaging).</li>
+      <li><strong>Rehber (yalnızca izin verirsen):</strong> "Arkadaş Bul" özelliğinde rehberindeki telefon numaraları
+      <strong>cihazında</strong> tek yönlü özetlenir (SHA-256 hash) ve sunucuya <strong>yalnızca bu hash'ler</strong>
+      gönderilir; ham numaralar ve kişi adları gönderilmez. Hash'ler yalnızca MeydanFest kullanan tanıdıklarını
+      bulmak için anlık karşılaştırılır, <strong>rehberin sunucuda saklanmaz</strong>.</li>
+      <li><strong>Hata ve çökme kayıtları:</strong> uygulama hata verdiğinde hata mesajı, cihaz/uygulama sürümü ve
+      hatadan önceki son ekran/işlem adımları (mesaj içeriği hariç) gönderilir — yalnızca hataları düzeltmek için.</li>
     </ul>
 
     <h2>Cihaz izinleri</h2>
@@ -88,13 +94,17 @@
       <li><strong>Kamera:</strong> profil fotoğrafı çekmek ve görüntülü aramada kullanmak için.</li>
       <li><strong>Mikrofon:</strong> sesli mesaj ve sesli/görüntülü arama için.</li>
       <li><strong>Bildirimler:</strong> mesaj, eşleşme ve etkinlik hatırlatmaları için.</li>
+      <li><strong>Rehber (isteğe bağlı):</strong> "Arkadaş Bul"da rehberindeki tanıdıkları bulmak için (yukarıya bak).</li>
+      <li><strong>Takvim (isteğe bağlı):</strong> seçtiğin etkinliği takvimine eklemek için; takvimin okunup sunucuya gönderilmez.</li>
+      <li><strong>Fotoğraflar/galeri (isteğe bağlı):</strong> profil fotoğrafı veya sohbette görsel seçmek için; yalnızca seçtiğin görsel yüklenir.</li>
     </ul>
+    <p>Tüm izinler isteğe bağlıdır ve cihaz ayarlarından istediğin zaman geri alınabilir.</p>
 
     <h2>Üçüncü taraf hizmetler</h2>
     <p>Hizmeti sunmak için şu sağlayıcıları kullanırız ve yalnızca gerekli verileri paylaşırız:</p>
     <ul>
       <li><strong>Google</strong> — Google ile giriş ve push bildirimleri (Firebase Cloud Messaging).</li>
-      <li><strong>Barındırma ve veri tabanı</strong> — uygulama verileri güvenli bulut sunucularında (ör. Vercel, Neon) tutulur.</li>
+      <li><strong>Barındırma ve veri tabanı</strong> — uygulama verileri, bağlantıları şifreli (HTTPS) kendi sunucularımızda ve güvenli bulut altyapısında tutulur; fotoğraflar bulut depolamada saklanır.</li>
       <li><strong>GIPHY</strong> — sohbette GIF arama (yalnızca arama metnin gönderilir).</li>
       <li><strong>Arama altyapısı</strong> — sesli/görüntülü arama için WebRTC bağlantı (TURN) ve ses işleme hizmetleri.</li>
     </ul>
@@ -149,6 +159,12 @@
       <li><strong>Usage analytics:</strong> which screens are used and for how long, device type, and aggregated
       (non-identifying) gender/age-band statistics — to improve the app.</li>
       <li><strong>Notification token:</strong> to send message, match and event notifications (Firebase Cloud Messaging).</li>
+      <li><strong>Contacts (only if you allow):</strong> in "Find Friends", phone numbers in your contacts are one-way
+      hashed (SHA-256) <strong>on your device</strong> and <strong>only these hashes</strong> are sent; raw numbers and
+      contact names are never sent. Hashes are compared only to find people you know who use MeydanFest, and
+      <strong>your contact list is not stored on our servers</strong>.</li>
+      <li><strong>Error and crash logs:</strong> when the app fails, the error message, device/app version and the last
+      screens/actions before the error (never message content) are sent — only to fix bugs.</li>
     </ul>
 
     <h2>Device permissions</h2>
@@ -157,13 +173,17 @@
       <li><strong>Camera:</strong> to take a profile photo and for video calls.</li>
       <li><strong>Microphone:</strong> for voice messages and voice/video calls.</li>
       <li><strong>Notifications:</strong> for message, match and event reminders.</li>
+      <li><strong>Contacts (optional):</strong> to find people you know in "Find Friends" (see above).</li>
+      <li><strong>Calendar (optional):</strong> to add an event you choose to your calendar; your calendar is not read or uploaded.</li>
+      <li><strong>Photos/gallery (optional):</strong> to pick a profile photo or an image in chat; only the image you choose is uploaded.</li>
     </ul>
+    <p>All permissions are optional and can be revoked at any time in your device settings.</p>
 
     <h2>Third-party services</h2>
     <p>To provide the service we use the following providers and share only the data needed:</p>
     <ul>
       <li><strong>Google</strong> — Google sign-in and push notifications (Firebase Cloud Messaging).</li>
-      <li><strong>Hosting and database</strong> — app data is stored on secure cloud servers (e.g. Vercel, Neon).</li>
+      <li><strong>Hosting and database</strong> — app data is stored on our own servers and secure cloud infrastructure over encrypted (HTTPS) connections; photos are kept in cloud storage.</li>
       <li><strong>GIPHY</strong> — GIF search in chat (only your search text is sent).</li>
       <li><strong>Calling infrastructure</strong> — WebRTC connectivity (TURN) and audio-processing services for calls.</li>
     </ul>
